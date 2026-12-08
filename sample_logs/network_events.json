@@ -1,0 +1,29 @@
+[
+  {
+    "UtcTime": "2026-12-08 14:12:01.100",
+    "EventID": 3,
+    "Computer": "WKSTN-SOC01",
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "SourceIp": "192.168.1.45",
+    "DestinationIp": "192.168.1.10",
+    "DestinationPort": 5985
+  },
+  {
+    "UtcTime": "2026-12-08 14:12:44.822",
+    "EventID": 3,
+    "Computer": "WKSTN-SOC01",
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "SourceIp": "192.168.1.45",
+    "DestinationIp": "203.0.113.77",
+    "DestinationPort": 4444
+  },
+  {
+    "UtcTime": "2026-12-08 14:13:10.055",
+    "EventID": 3,
+    "Computer": "WKSTN-SOC01",
+    "Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "SourceIp": "192.168.1.45",
+    "DestinationIp": "142.250.190.78",
+    "DestinationPort": 443
+  }
+]

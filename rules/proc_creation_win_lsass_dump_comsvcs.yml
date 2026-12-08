@@ -1,0 +1,23 @@
+title: LSASS Memory Dump via Comsvcs.dll MiniDump
+id: 7d54e930-2c3f-448a-81e6-3f9a10b4c303
+status: stable
+description: Detects credential dumping by invoking comsvcs.dll MiniDump through rundll32.exe.
+author: SOC Detection Engineering
+date: 2026-12-08
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\rundll32.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'comsvcs'
+      - 'MiniDump'
+  condition: selection_img and selection_cli
+falsepositives:
+  - None expected in normal enterprise environments
+level: critical

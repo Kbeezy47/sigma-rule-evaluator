@@ -1,0 +1,28 @@
+title: Suspicious Scheduled Task Creation via Schtasks
+id: 8e40b1d2-5a7c-4f29-9c11-72b8a6e4d505
+status: test
+description: Detects schtasks.exe creating tasks that launch scripts or binaries from user-writable directories.
+author: SOC Detection Engineering
+date: 2026-12-08
+tags:
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\schtasks.exe'
+  selection_create:
+    CommandLine|contains|windash:
+      - ' /create '
+  selection_suspicious_path:
+    CommandLine|contains:
+      - '\AppData\'
+      - '\Users\Public\'
+      - '\Temp\'
+      - 'powershell'
+  condition: selection_img and selection_create and selection_suspicious_path
+falsepositives:
+  - Software updaters creating user-context scheduled tasks
+level: high

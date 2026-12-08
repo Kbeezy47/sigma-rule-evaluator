@@ -1,0 +1,26 @@
+title: Suspicious Whoami Execution from Web or Office Parent
+id: 3c81f5a0-6e2b-4a91-b8d0-15a7c9e2f404
+status: test
+description: Detects whoami.exe spawned by web servers, Office apps, or scripting hosts indicating post-exploitation reconnaissance.
+author: SOC Detection Engineering
+date: 2026-12-08
+tags:
+  - attack.discovery
+  - attack.t1033
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_whoami:
+    Image|endswith: '\whoami.exe'
+  selection_parent:
+    ParentImage|endswith:
+      - '\w3wp.exe'
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powershell.exe'
+      - '\cmd.exe'
+  condition: all of selection_*
+falsepositives:
+  - Interactive troubleshooting from cmd.exe or powershell.exe by administrators
+level: medium

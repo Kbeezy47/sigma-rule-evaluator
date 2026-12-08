@@ -1,0 +1,30 @@
+title: Non-Browser External Network Connection on High Port
+id: 5f19c2b8-7e3a-41d5-8c92-04e1a9d3b606
+status: experimental
+description: Detects non-browser Windows binaries connecting to external (non-RFC1918) IPs on suspicious high ports.
+author: SOC Detection Engineering
+date: 2026-12-08
+tags:
+  - attack.command_and_control
+  - attack.t1071
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_proc:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\rundll32.exe'
+      - '\regsvr32.exe'
+  selection_port:
+    DestinationPort|gte: 4444
+  filter_private_ips:
+    DestinationIp|cidr:
+      - '10.0.0.0/8'
+      - '172.16.0.0/12'
+      - '192.168.0.0/16'
+      - '127.0.0.0/8'
+  condition: selection_proc and selection_port and not filter_private_ips
+falsepositives:
+  - Internal developer tooling connecting to external staging ports
+level: high
